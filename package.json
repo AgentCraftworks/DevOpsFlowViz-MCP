@@ -1,0 +1,36 @@
+{
+  "name": "@agentcraftworks/devops-flow-viz",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DevOps Workflow Visualization MCP Server — generates Mermaid diagrams from structured DevOps data",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AgentCraftworks/DevOpsFlowViz-MCP"
+  },
+  "license": "MIT",
+  "main": "dist/server.js",
+  "bin": {
+    "devops-flow-viz": "dist/server.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "node --import tsx src/server.ts",
+    "build": "esbuild src/server.ts --bundle --platform=node --format=esm --outfile=dist/server.js --external:@modelcontextprotocol/*",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
